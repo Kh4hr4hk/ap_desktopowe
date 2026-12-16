@@ -35,14 +35,14 @@ namespace WpfApp8
         {
             if (string.IsNullOrEmpty(tytulBox.Text) && !datePicker.SelectedDate.HasValue)
             {
-                MessageBox.Show("Błąd", "Nie podano tytułu i daty");
+                MessageBox.Show("Nie podano tytułu i daty", "Błąd");
             }
             else if (string.IsNullOrEmpty(tytulBox.Text)) {
-                MessageBox.Show("Błąd", "Nie podano tytulu");
+                MessageBox.Show("Nie podano tytułu", "Błąd");
             }
             else if (!datePicker.SelectedDate.HasValue)
             {
-                MessageBox.Show("Błąd", "Nie wybrano daty");
+                MessageBox.Show("Nie wybrano daty", "Błąd");
             }
             else
             {
