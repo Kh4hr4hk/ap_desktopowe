@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System.Collections.ObjectModel;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -16,20 +17,18 @@ namespace WpfApp8
     /// </summary>
     public partial class MainWindow : Window
     {
+
+        public ObservableCollection<string> zadania { get; set; } = new ObservableCollection<string>();
         public MainWindow()
         {
             InitializeComponent();
-        }
-        public string tytul;
-        public string termin;
-
-        private void tytulBox_TextChanged(object sender, TextChangedEventArgs e)
-        {
+            listView.ItemsSource = zadania;
         }
 
-        private void terminBox_TextChanged(object sender, TextChangedEventArgs e)
-        {
-        }
+        public string tytul = "";
+        public string termin = "";
+
+   
 
         private void Button_Click_1(object sender, RoutedEventArgs e)
         {
@@ -38,7 +37,7 @@ namespace WpfApp8
                 MessageBox.Show("Nie podano tytułu i daty", "Błąd");
             }
             else if (string.IsNullOrEmpty(tytulBox.Text)) {
-                MessageBox.Show("Nie podano tytułu", "Błąd");
+                MessageBox.Show("Nie podano tytulu", "Błąd");
             }
             else if (!datePicker.SelectedDate.HasValue)
             {
@@ -47,14 +46,16 @@ namespace WpfApp8
             else
             {
                 tytul = tytulBox.Text;
+                termin = datePicker.SelectedDate.Value.ToString("dd.MM.yyyy");
+                zadania.Add($"{tytul} -> {termin}");
+
+                tytulBox.Text = "";
+                datePicker.SelectedDate = null;
                 
             }
 
         }
 
-        private void ListView_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-
-        }
+       
     }
 }

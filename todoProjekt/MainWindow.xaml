@@ -19,7 +19,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <Border Grid.Column="0" Grid.RowSpan="2" Background="#FF788B9A" Grid.ColumnSpan="2">
-            <ListView d:ItemsSource="{d:SampleData ItemCount=5}" Grid.Column="0" SelectionChanged="ListView_SelectionChanged" Background="#FF788B9A" Foreground="Black" x:Name="listView">
+            <ListView Grid.Column="0" Grid.ColumnSpan="2" Background="#FF788B9A" Foreground="Black" x:Name="listView">
                 <ListView.View>
                     <GridView>
                         <GridViewColumn/>
@@ -33,7 +33,7 @@
         </Border>
         <DatePicker x:Name="datePicker" Grid.Column="2" Grid.ColumnSpan="2" Margin="156,144,19,169"/>
         <Button Content="Dodaj" Margin="25,244,25,45" Grid.Column="3" Click="Button_Click_1" Background="White" FontSize="18" FontWeight="Bold"/>
-        <TextBox x:Name="tytulBox" TextWrapping="Wrap" Grid.Column="2" Grid.Row="0" Margin="156,64,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="150" Grid.ColumnSpan="2" TextChanged="tytulBox_TextChanged"/>
+        <TextBox x:Name="tytulBox" TextWrapping="Wrap" Grid.Column="2" Grid.Row="0" Margin="156,64,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="150" Grid.ColumnSpan="2" />
         <Label Content="Tytuł:" HorizontalAlignment="Left" Grid.Row="0" Foreground="Black" FontFamily="Times New Roman" FontWeight="Bold" FontSize="18" Grid.Column="2" VerticalAlignment="Top" Margin="84,58,0,0"/>
         <Label Content="Termin:" HorizontalAlignment="Left"  Foreground="Black" FontFamily="Times New Roman" FontWeight="Bold" FontSize="18" Grid.Column="2" VerticalAlignment="Top" Margin="76,139,0,0"/>
         <Image HorizontalAlignment="Center" Height="118" VerticalAlignment="Top" Width="178" RenderTransformOrigin="-0.64,-0.11" Source="/santa.jpg" Margin="0,221,0,0" Grid.Column="2"/>
